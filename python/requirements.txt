@@ -1,0 +1,2 @@
+# Optional: install for richer log reports
+# pandas>=2.0

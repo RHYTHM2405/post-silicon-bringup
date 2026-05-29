@@ -1,0 +1,29 @@
+{
+  "soc": "custom_soc_prototype",
+  "blocks": [
+    {
+      "name": "pcie",
+      "base": "0x40000000",
+      "registers": [
+        {"field": "PCIE_LTSSM_STATE", "offset": "0x00", "bits": [0, 7], "reset": "0x10", "ro": true},
+        {"field": "PCIE_LINK_SPEED", "offset": "0x04", "bits": [0, 3], "reset": "3", "ro": true},
+        {"field": "PCIE_LINK_WIDTH", "offset": "0x08", "bits": [0, 5], "reset": "16", "ro": true}
+      ]
+    },
+    {
+      "name": "ddr",
+      "base": "0x50000000",
+      "registers": [
+        {"field": "DDR_INIT_START", "offset": "0x00", "bits": [0, 0], "reset": "0", "ro": false},
+        {"field": "DDR_INIT_DONE", "offset": "0x04", "bits": [0, 0], "reset": "1", "ro": true},
+        {"field": "DDR_MR0", "offset": "0x10", "bits": [0, 15], "reset": "0x000F", "ro": true}
+      ]
+    }
+  ],
+  "timing": {
+    "pcie_gen3": {"t_lp_ns": 8.0, "target_link_speed": 3},
+    "ddr4": {"tRCD_ns": 15.0, "tRP_ns": 15.0, "tRFC_ns": 260.0, "cas_latency": 15, "data_rate_mts": 2400},
+    "i2c": {"scl_period_ns": 1000.0},
+    "spi": {"sclk_period_ns": 100.0}
+  }
+}
